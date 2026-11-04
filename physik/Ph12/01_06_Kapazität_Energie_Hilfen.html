@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energie eines Plattenkondensators</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7fb;
+        color: #263445;
+        margin: 0;
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 750px;
+        margin: 20px auto;
+        background: white;
+        padding: 28px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .header {
+        background: #176b87;
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0 0 8px 0;
+        font-size: 25px;
+    }
+
+    .header p {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    h2 {
+        color: #176b87;
+        font-size: 20px;
+    }
+
+    .hinweis {
+        background: #eaf5f8;
+        border-left: 5px solid #176b87;
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    
+/* Allgemeine Gestaltung */
+details {
+    border-radius: 10px;
+    margin: 12px 0;
+    overflow: hidden;
+    border: 1px solid #dce5ed;
+}
+
+/* Geschlossener Zustand */
+details summary {
+    cursor: pointer;
+    padding: 15px;
+    font-weight: bold;
+    list-style: none;
+    color: #263445;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Plus- und Minuszeichen */
+summary::before {
+    content: "＋";
+    margin-right: 10px;
+}
+
+details[open] summary::before {
+    content: "−";
+}
+
+/* Geöffneter Zustand */
+details[open] {
+    background-color: #ffffff;
+}
+
+details[open] summary {
+    border-bottom: 1px solid #dce5ed;
+}
+
+.tipp {
+    padding: 15px;
+    background-color: #ffffff;
+}
+
+    /* FARBEN IM GESCHLOSSENEN ZUSTAND */
+
+    /* Blau */
+    details.blau:not([open]) {
+        background-color: #d6ebfa;
+    }
+    details.blau:not([open]) summary {
+        color: #245477;
+    }
+
+    /* Grün */
+    details.gruen:not([open]) {
+        background-color: #d9f0dc;
+    }
+    details.gruen:not([open]) summary {
+        color: #285b30;
+    }
+
+    /* Gelb */
+    details.gelb:not([open]) {
+        background-color: #fff0bd;
+    }
+    details.gelb:not([open]) summary {
+        color: #745515;
+    }
+
+    /* Rot */
+    details.rot:not([open]) {
+        background-color: #fbdada;
+    }
+    details.rot:not([open]) summary {
+        color: #8a3030;
+    }
+
+    /* Lila */
+    details.lila:not([open]) {
+        background-color: #e9ddf7;
+    }
+    details.lila:not([open]) summary {
+        color: #593c7e;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary::before {
+        content: "＋";
+        margin-right: 10px;
+        font-weight: bold;
+    }
+
+    details[open] summary::before {
+        content: "−";
+    }
+
+    summary:hover {
+        background: #eaf3f7;
+    }
+
+    .tipp {
+        padding: 5px 18px 18px 18px;
+        color: #354454;
+    }
+
+    .tipp strong {
+        color: #176b87;
+    }
+
+    .abschluss {
+        background: #e9f5ed;
+        border-left: 5px solid #39945b;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 25px;
+    }
+
+    footer {
+        text-align: center;
+        color: #8794a0;
+        font-size: 12px;
+        margin-top: 25px;
+    }
+</style>
+
+<script>
+MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+};
+</script>
+
+<script id="MathJax-script" async
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Energie eines Plattenkondensators</h1>
+    </div>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 a - Hilfe 1 </summary>
+        <div class="tipp">
+            <p>
+                Bei Kontakt mit den Platten wird von der Kugel jeweils Ladung transportiert. Dadurch nimmt die Ladung im Kondensator schrittweise ab.
+            </p>
+        </div>
+    </details>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 a - Hilfe 2</summary>
+        <div class="tipp">
+            <p>
+               Formuliere den Zusammenhang zwischen $Q$ und $U$ beim Kondensator.
+            </p>
+        </div>
+    </details>
+
+    <!-- LÖSUNG -->
+    <details class="gruen">
+        <summary>🔍 a - Lösung</summary>
+        <div class="tipp">
+            <p>
+                Es gilt $Q = U \cdot C$. 
+            </p>
+            <p>
+                $Q$ und $U$ sind also direkt proportional. Durch den Abtransport der Ladung muss also die Spannung am Kondensator (bei gleichbleibender Kapazität) ebenfalls sinken.
+            </p>
+            <p>
+               <i>Hinweis:</i> Die zunehmenden Ladung auf der x-Achse ergibt sich aus der Summe der abtransportierten Ladungen.
+            </p>
+        </div>
+    </details>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 b - Hilfe</summary>
+        <div class="tipp">
+            <p>
+                Die Ladungsmenge $\Delta Q$ ist nicht immer gleich groß. Begründen Sie, warum dies so ist.
+            </p>
+        </div>
+    </details>
+
+    <!-- LÖSUNG -->
+    <details class="gruen">
+        <summary>🔍 b - Lösung</summary>
+        <div class="tipp">
+            <p>
+                Wenn die Spannung sinkt, wird die Kugel mit weniger Ladung aufgeladen. Für die Kugel gilt genauso $Q=C\cdot U$. 
+                Da die Kapazität der Kugel gleich bleibt, nimmt die Kugel bei weniger Spannung auch weniger Ladung auf. Die Abstände $\Delta Q$ müssten also immer kleiner werden.
+            </p>
+        </div>
+    </details>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 c - Hilfe 1</summary>
+        <div class="tipp">
+            In diesem Fall würde die Spannung konstant bleiben und die transportierte Energiemenge wäre immer gleich. 
+            Es würde sich eine Parallele zur $Q$-Achse ergeben und die transportierte Energiemenge wäre gleich der Fläche unter dem Graphen (Rechteck).
+        </div>
+    </details>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 c - Hilfe 2</summary>
+        <div class="tipp">
+            <p>
+                Aus $\Delta E = q \cdot U$ folgt mit der Ladungsmenge $\Delta Q$: $\Delta E = \Delta Q \cdot U$
+            </p>
+            <p>
+                Dies entspricht jeweils einem der eingezeichneten Rechtecke.
+            </p>
+        </div>
+    </details>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 c - Hilfe 2</summary>
+        <div class="tipp">
+            <p>
+                Die Spannung $U$ ist nicht konstant. Im Grenzfall, dass $\Delta Q$ sehr klein ist, ergibt sich die fallende Gerade im Diagramm.        
+            </p>
+            <p>
+                Daraus ergeben sich zwei mögliche Betrachtungsweisen:
+                <ul>
+                    <li>Die Energie entspricht immer noch der Fläche unter dem Graphen, als Fläche unter dem Graphen ergibt sich jetzt allerdings ein Dreieck.</li>
+                    <li>Man könnte für die Spannung den Durchschnittswert nehmen. Dieser ergibt sich zu $\overline{U}=\frac{U_\mathrm{max}+U_0}{2}=\frac{U_\mathrm{max}}{2}$.</li>
+                </ul> 
+            </p>
+        </div>
+    </details>
+
+     <!-- LÖSUNG -->
+    <details class="gruen">
+        <summary>🔍 c - Lösung</summary>
+        <div class="tipp">
+            <p>
+                Beide Betrachtungsweisen liefern, dass die Formel um einen Faktor $\frac{1}{2}$ angepasst werden muss. Also gilt für die elektrische Energie im Kondensator:
+                $$E=\frac{1}{2}\cdot Q \cdot U$$
+
+                Der Grund liegt darin, dass die Spannung (linear) mit der Ladung abnimmt.
+            </p>
+        </div>
+    </details>
+
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 d - Hilfe 1</summary>
+        <div class="tipp">
+            <p>
+                Drücken Sie die Ladung $Q$ mithilfe der Spannung $U$ aus.
+            </p>
+        </div>
+    </details>
+
+    <!-- TIPP -->
+    <details class="blau">
+        <summary>💡 d - Hilfe 2</summary>
+        <div class="tipp">
+            <p>
+                $Q=C\cdot U$
+            </p>
+        </div>
+    </details>
+
+    <!-- LÖSUNG -->
+    <details class="gruen">
+        <summary>🔍 d - Lösung</summary>
+        <div class="tipp">
+            <p>
+                Insgesamt ergibt sich für die im Kondensator gespeicherte Energie damit
+
+                $$E=\frac{1}{2}\cdot C\cdot U_\mathrm{max}^2$$
+            </p>
+        </div>
+    </details>
+
+</div>
+
+</body>
+</html>
