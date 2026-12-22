@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsmission – Physik Klasse 9</title>
+<style>
+:root {
+  --red:#a52e38;
+  --green:#245b46;
+  --gold:#e5b95c;
+  --bg:#f5f4ed;
+  --ink:#26352f;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+  line-height:1.55;
+}
+header {
+  background:linear-gradient(130deg,#173e35,#27634a);
+  color:white;
+  text-align:center;
+  padding:36px 18px;
+}
+header h1 {font-size:clamp(27px,5vw,43px);margin:8px 0}
+header p {max-width:700px;margin:10px auto}
+main {max-width:850px;margin:25px auto;padding:0 15px}
+.card {
+  background:white;
+  border-radius:14px;
+  padding:23px;
+  margin:20px 0;
+  box-shadow:0 3px 12px #0000000c;
+  border-top:5px solid var(--green);
+}
+.intro {border-top-color:var(--gold)}
+h2 {color:var(--green);margin-top:0}
+h3 {color:var(--red);margin-bottom:5px}
+.story {
+  background:#f3f6f1;
+  border-radius:9px;
+  padding:13px 16px;
+  margin:12px 0;
+}
+.formula {
+  background:#f8f2e4;
+  border-left:4px solid var(--gold);
+  padding:10px 14px;
+  margin:12px 0;
+  font-weight:bold;
+}
+.question {
+  border-top:1px solid #e5e5e5;
+  padding:13px 0;
+}
+label {display:block;font-weight:bold;margin-bottom:5px}
+input {
+  padding:10px;
+  border:1px solid #aaa;
+  border-radius:7px;
+  width:155px;
+  font-size:16px;
+  margin:4px 5px 4px 0;
+}
+button {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-size:15px;
+  margin:5px 5px 5px 0;
+}
+button:hover {filter:brightness(1.13)}
+button.hint {background:#9a742c}
+.feedback {font-weight:bold;min-height:25px;margin-top:5px}
+.correct {color:#237443}
+.wrong {color:#b12d35}
+details {
+  background:#f3f5f3;
+  padding:12px;
+  border-radius:8px;
+  margin-top:12px;
+}
+summary {cursor:pointer;font-weight:bold;color:var(--green)}
+.hinttext {display:none;background:#fff8e6;padding:10px;border-radius:7px}
+.progress {
+  height:12px;background:#ddd;border-radius:20px;overflow:hidden;
+  margin:10px 0;
+}
+#bar {height:100%;width:0;background:#d3a83e;transition:.3s}
+footer {text-align:center;padding:30px;color:#666}
+.small {font-size:14px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:42px">🎄 ❄️ 🎅</div>
+  <h1>Weihnachtsmission</h1>
+  <h2 style="color:#f3d78b">Physik rettet Weihnachten!</h2>
+  <p>Vier physikalische Herausforderungen warten auf dich.
+  Kannst du dem Weihnachtsmann helfen, Weihnachten zu retten?</p>
+</header>
+
+<main>
+
+<section class="card intro">
+<h2>🎅 Deine Mission</h2>
+<p>Es ist kurz vor Weihnachten. Im Weihnachtsdorf herrscht große Aufregung:
+Der Skilift muss den Weihnachtsmann nach oben bringen, ein Schlitten
+rast den Berg hinunter, die Weihnachtsbeleuchtung verbraucht Strom und
+die Weihnachtslok funktioniert nicht richtig.</p>
+<p>Du bist die Physik-Expertin bzw. der Physik-Experte des Weihnachtsdorfs.
+Löse alle vier Aufgaben, damit Weihnachten gerettet werden kann!</p>
+<p><strong>So funktioniert es:</strong></p>
+<ul>
+<li>Lies jede Aufgabe sorgfältig.</li>
+<li>Gib dein Ergebnis mit der passenden Einheit ein.</li>
+<li>Klicke auf „Überprüfen“.</li>
+<li>Bei manchen Aufgaben kannst du bei Bedarf einen Tipp öffnen.</li>
+</ul>
+<div class="formula">
+Merke: Rechenweg, Formel, Einsetzen, Ergebnis mit Einheit!
+</div>
+<p class="small">Hinweis: Verwende für die Fallbeschleunigung
+g = 10 m/s<sup>2</sup>. Dezimalzahlen kannst du mit Komma oder Punkt eingeben. Gültige Ziffern musst du nicht beachten.</p>
+</section>
+
+<div class="card">
+<h2>🎿 Station 1: Der Weihnachtsmann am Skilift</h2>
+<div class="story">
+Der Weihnachtsmann ist mit seinem Sack voller Geschenke am
+Skilift angekommen. Der Lift bringt ihn auf eine Bergstation,
+die 80 m höher liegt als die Talstation.
+Der Weihnachtsmann und sein Geschenkesack haben zusammen
+eine Masse von 260 kg.
+Die Fahrt dauert 120 Sekunden.
+Der Elektromotor des Skilifts hat einen Wirkungsgrad von 80 %.
+</div>
+
+<h3>Aufgabe 1.1 – Höhenenergie</h3>
+<p>Wie stark nimmt die Höhenenergie des Weihnachtsmanns
+während der Fahrt zu?</p>
+<div class="question">
+<label for="a1">Ergebnis in Joule (J):</label>
+<input id="a1" type="number" step="any">
+<button onclick="check('a1',208000,1000)">Überprüfen</button>
+<div id="f-a1" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 1.2 – Leistung</h3>
+<p>Welche mechanische Leistung muss der Skilift mindestens
+aufbringen, um den Weihnachtsmann in dieser Zeit nach oben zu bringen?</p>
+<div class="question">
+<label for="a2">Ergebnis in Watt (W):</label>
+<input id="a2" type="number" step="any">
+<button onclick="check('a2',1733.33,20)">Überprüfen</button>
+<div id="f-a2" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 1.3 – Wirkungsgrad</h3>
+<p>Berechne die elektrische Energie, die der Motor während der
+Fahrt mindestens aufnehmen muss.</p>
+<div class="question">
+<label for="a3">Ergebnis in Kilojoule (kJ):</label>
+<input id="a3" type="number" step="any">
+<button onclick="check('a3',260,2)">Überprüfen</button>
+<div id="f-a3" class="feedback"></div>
+</div>
+
+<button class="hint" onclick="hint('h1')">💡 Tipp anzeigen</button>
+<div id="h1" class="hinttext">
+Berechne zunächst die Höhenenergie. Diese ist die nutzbare Energie.
+Der Wirkungsgrad beträgt 0,8. Teile anschließend die nutzbare
+Energie durch 0,8.
+</div>
+
+</div>
+
+<div class="card">
+<h2>🛷 Station 2: Die rasende Schlittenfahrt</h2>
+<div class="story">
+Der Schlitten hat eine Gesamtmasse von 50 kg und erreicht
+am Ende der Abfahrt eine Geschwindigkeit von 6 m/s.
+Anschließend zieht ein Elf den Schlitten mit einer konstanten
+Kraft von 30 N über eine Strecke von 15 m.
+Dafür benötigt er 30 Sekunden.
+</div>
+
+<h3>Aufgabe 2.1 – Bewegungsenergie</h3>
+<p>Wie groß ist die kinetische Energie des Schlittens am Ende
+der Abfahrt?</p>
+<div class="question">
+<label for="a4">Ergebnis in Joule (J):</label>
+<input id="a4" type="number" step="any">
+<button onclick="check('a4',900,5)">Überprüfen</button>
+<div id="f-a4" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 2.2 – Mechanische Arbeit</h3>
+<p>Wie viel mechanische Arbeit verrichtet der Elf?</p>
+<div class="question">
+<label for="a5">Ergebnis in Joule (J):</label>
+<input id="a5" type="number" step="any">
+<button onclick="check('a5',450,3)">Überprüfen</button>
+<div id="f-a5" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 2.3 – Leistung</h3>
+<p>Welche mechanische Leistung erbringt der Elf während des Ziehens?</p>
+<div class="question">
+<label for="a6">Ergebnis in Watt (W):</label>
+<input id="a6" type="number" step="any">
+<button onclick="check('a6',15,0.2)">Überprüfen</button>
+<div id="f-a6" class="feedback"></div>
+</div>
+
+<button class="hint" onclick="hint('h2')">💡 Tipp anzeigen</button>
+<div id="h2" class="hinttext">
+Achte darauf, bei der Bewegungsenergie die Geschwindigkeit
+zu quadrieren!
+</div>
+
+</div>
+
+<div class="card">
+<h2>💡 Station 3: Lichterglanz im Weihnachtsdorf</h2>
+<div class="story">
+Im Weihnachtsdorf sollen 20 LED-Lichterketten für festliche
+Stimmung sorgen. Jede Lichterkette hat eine Leistung von 0,6 W.
+Die Beleuchtung ist täglich 6 Stunden eingeschaltet.
+Der Strompreis beträgt 0,35 € pro Kilowattstunde.
+</div>
+
+<h3>Aufgabe 3.1 – Elektrische Leistung</h3>
+<p>Wie groß ist die gesamte Leistung aller 20 Lichterketten?</p>
+<div class="question">
+<label for="a7">Ergebnis in Watt (W):</label>
+<input id="a7" type="number" step="any">
+<button onclick="check('a7',12,0.2)">Überprüfen</button>
+<div id="f-a7" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 3.2 – Elektrische Energie</h3>
+<p>Wie viel elektrische Energie verbrauchen alle Lichterketten
+in 6 Stunden?</p>
+<div class="question">
+<label for="a8">Ergebnis in Kilowattstunden (kWh):</label>
+<input id="a8" type="number" step="any">
+<button onclick="check('a8',0.072,0.002)">Überprüfen</button>
+<div id="f-a8" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 3.3 – Stromkosten</h3>
+<p>Wie viel kostet es, die Beleuchtung 6 Stunden zu betreiben?</p>
+<div class="question">
+<label for="a9">Ergebnis in Euro (€):</label>
+<input id="a9" type="number" step="any">
+<button onclick="check('a9',0.0252,0.001)">Überprüfen</button>
+<div id="f-a9" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 3.4 – Der Vergleich</h3>
+<p>Früher verwendete das Weihnachtsdorf 20 Glühlampen
+mit jeweils 2 W. Wie viel Energie würde diese Beleuchtung
+in 6 Stunden verbrauchen?</p>
+<div class="question">
+<label for="a10">Ergebnis in Kilowattstunden (kWh):</label>
+<input id="a10" type="number" step="any">
+<button onclick="check('a10',0.24,0.005)">Überprüfen</button>
+<div id="f-a10" class="feedback"></div>
+</div>
+
+<button class="hint" onclick="hint('h3')">💡 Tipp anzeigen</button>
+<div id="h3" class="hinttext">
+1 kW = 1000 W. Die Zeit muss in Stunden eingesetzt werden,
+wenn du die Energie in kWh berechnen möchtest.
+</div>
+
+</div>
+
+<div class="card">
+<h2>🚂 Station 4: Die defekte Weihnachtslok</h2>
+<div class="story">
+Die elektrische Weihnachtslok nimmt eine elektrische Leistung
+von 20 W auf. Davon werden nur 5 W in nutzbare mechanische
+Leistung umgewandelt. Die Lok fährt insgesamt 10 Minuten.
+</div>
+
+<h3>Aufgabe 4.1 – Wirkungsgrad</h3>
+<p>Wie groß ist der Wirkungsgrad des Motors?</p>
+<div class="question">
+<label for="a11">Ergebnis in Prozent (%):</label>
+<input id="a11" type="number" step="any">
+<button onclick="check('a11',25,1)">Überprüfen</button>
+<div id="f-a11" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 4.2 – Aufgenommene Energie</h3>
+<p>Wie viel elektrische Energie nimmt der Motor während
+der Fahrt auf?</p>
+<div class="question">
+<label for="a12">Ergebnis in Joule (J):</label>
+<input id="a12" type="number" step="any">
+<button onclick="check('a12',12000,100)">Überprüfen</button>
+<div id="f-a12" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 4.3 – Nutzenergie</h3>
+<p>Wie viel Energie wird in nutzbare mechanische Energie umgewandelt?</p>
+<div class="question">
+<label for="a13">Ergebnis in Joule (J):</label>
+<input id="a13" type="number" step="any">
+<button onclick="check('a13',3000,50)">Überprüfen</button>
+<div id="f-a13" class="feedback"></div>
+</div>
+
+<h3>Aufgabe 4.4 – Energieverluste</h3>
+<p>Wie viel Energie wird nicht in nutzbare mechanische Energie
+umgewandelt?</p>
+<div class="question">
+<label for="a14">Ergebnis in Joule (J):</label>
+<input id="a14" type="number" step="any">
+<button onclick="check('a14',9000,100)">Überprüfen</button>
+<div id="f-a14" class="feedback"></div>
+</div>
+
+<button class="hint" onclick="hint('h4')">💡 Tipp anzeigen</button>
+<div id="h4" class="hinttext">
+10 Minuten sind 600 Sekunden. Die Verlustenergie erhältst du
+durch Subtraktion der Nutzenergie von der zugeführten Energie.
+</div>
+
+</div>
+
+<div class="card intro">
+<h2>🎄 Abschluss: Ist Weihnachten gerettet?</h2>
+<p>Wie viele Aufgaben hast du richtig gelöst?</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="count">0 von 14 Aufgaben richtig überprüft.</p>
+<h3 id="final">✨ Weiter so!</h3>
+</div>
+
+</main>
+
+<footer>
+🎄 Frohe Weihnachten und weiterhin viel Spaß mit Physik! ❄️
+</footer>
+
+<script>
+let right = new Set();
+const total = 14;
+
+function check(id, answer, tolerance) {
+  const field = document.getElementById(id);
+  const feedback = document.getElementById("f-" + id);
+  const value = Number(field.value.replace(",","."));
+
+  if (field.value.trim() === "" || !Number.isFinite(value)) {
+    feedback.textContent = "Bitte gib zuerst ein Ergebnis ein.";
+    feedback.className = "feedback wrong";
+    return;
+  }
+
+  if (Math.abs(value-answer) <= tolerance) {
+    feedback.textContent = "✓ Richtig! Sehr gut gerechnet.";
+    feedback.className = "feedback correct";
+    right.add(id);
+  } else {
+    feedback.textContent = "Noch nicht ganz richtig. Überprüfe deinen Rechenweg und die Einheit.";
+    feedback.className = "feedback wrong";
+    right.delete(id);
+  }
+  update();
+}
+
+function update() {
+  const n = right.size;
+  document.getElementById("bar").style.width =
+    (n/total*100) + "%";
+  document.getElementById("count").textContent =
+    n + " von " + total + " Aufgaben richtig überprüft.";
+
+  if(n === total) {
+    document.getElementById("final").textContent =
+      "🎉 Fantastisch! Weihnachten ist gerettet!";
+  } else if(n >= 10) {
+    document.getElementById("final").textContent =
+      "⭐ Sehr gute Arbeit! Du bist fast am Ziel.";
+  } else {
+    document.getElementById("final").textContent =
+      "✨ Weiter so! Du schaffst das.";
+  }
+}
+
+function hint(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function finalCheck() {
+  document.getElementById("lastFeedback").textContent =
+    "Die richtige Antwort lautet: Leistung! P = W / t bzw. P = E / t.";
+}
+</script>
+</body>
+</html>
